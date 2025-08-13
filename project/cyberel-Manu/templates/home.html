@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Image Encryption Home</title>
+    <style>
+        body {
+            background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        .banner {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-top: 30px;
+            text-shadow: 2px 2px 5px #000;
+        }
+
+        h3 {
+            font-size: 1.5em;
+            margin-bottom: 40px;
+            font-weight: normal;
+            text-shadow: 1px 1px 3px #000;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background-color: #ffffff;
+            color: #2c5364;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        button:hover {
+            background-color: #d4f1f9;
+            transform: scale(1.05);
+        }
+
+        form {
+            display: inline-block;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2em;
+            }
+            h3 {
+                font-size: 1.2em;
+            }
+            .btn-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <img src="/static/wp.jpg" alt="Banner" class="banner">
+
+    <h1>IMAGE ENCRYPTION</h1>
+    <h3>USING AES IN CBC MODE</h3>
+
+    <div class="btn-container">
+        <form action="/encrypt" method="post">
+            <button type="submit">ENCRYPT</button>
+        </form>
+        <form action="/decrypt" method="post">
+            <button type="submit">DECRYPT</button>
+        </form>
+    </div>
+
+</body>
+</html>

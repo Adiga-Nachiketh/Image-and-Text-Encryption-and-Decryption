@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Text Encryption Home</title>
+    <style>
+        body {
+            background: linear-gradient(to right, #1f4037, #99f2c8);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #fff;
+            text-align: center;
+            padding-top: 100px;
+            margin: 0;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 40px;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        button {
+            background-color: #ffffff;
+            color: #1f4037;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        button:hover {
+            background-color: #c1fcd3;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <h1>Text Encryption</h1>
+    <div class="button-container">
+        <form action="/text/encrypt">
+            <button type="submit">Encrypt Text</button>
+        </form>
+        <form action="/text/decrypt">
+            <button type="submit">Decrypt Text</button>
+        </form>
+    </div>
+</body>
+</html>

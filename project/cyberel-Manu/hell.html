@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AES Encryption Animation</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #1e1e2f;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .step {
+      position: absolute;
+      width: 80%;
+      max-width: 800px;
+      text-align: center;
+      background: #2a2a3d;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 1s ease;
+    }
+
+    .step.active {
+      opacity: 1;
+      transform: translateY(0);
+      z-index: 1;
+    }
+
+    .step h2 {
+      font-size: 28px;
+      margin-bottom: 15px;
+      color: #00d4ff;
+    }
+
+    .step p {
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    code {
+      background: #444;
+      padding: 3px 6px;
+      border-radius: 4px;
+      color: #00ff99;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="step active" id="step0">
+    <h2>Step 0: Input</h2>
+    <p>Plaintext: <code>HelloWorld123456</code><br>
+    Key: <code>mysecretkey</code></p>
+  </div>
+
+  <div class="step" id="step1">
+    <h2>Step 1: Key Derivation</h2>
+    <p>SHA-256("mysecretkey") ➝ 256-bit AES Key</p>
+  </div>
+
+  <div class="step" id="step2">
+    <h2>Step 2: IV Generation</h2>
+    <p>Random IV: <code>e7a1c2... (16 bytes)</code></p>
+  </div>
+
+  <div class="step" id="step3">
+    <h2>Step 3: Split into Blocks</h2>
+    <p><code>HelloWorld123456</code> ➝ <code>[Block1]</code></p>
+  </div>
+
+  <div class="step" id="step4">
+    <h2>Step 4: Block1 XOR IV</h2>
+    <p><code>Block1 ⊕ IV</code> ➝ <code>XOR result</code></p>
+  </div>
+
+  <div class="step" id="step5">
+    <h2>Step 5: AES Encryption</h2>
+    <p><code>AES(XOR result, Key)</code> ➝ <code>Ciphertext Block1</code></p>
+  </div>
+
+  <div class="step" id="step6">
+    <h2>Step 6: Final Ciphertext</h2>
+    <p><code>IV + Ciphertext Block1</code><br>Base64 Encoded for output</p>
+  </div>
+
+  <script>
+    let current = 0;
+    const steps = document.querySelectorAll('.step');
+
+    function showNextStep() {
+      if (current < steps.length - 1) {
+        steps[current].classList.remove('active');
+        current++;
+        steps[current].classList.add('active');
+      } else {
+        clearInterval(animationInterval); // Stop animation at the end
+      }
+    }
+
+    // Change step every 3 seconds
+    const animationInterval = setInterval(showNextStep, 3000);
+  </script>
+
+</body>
+</html>

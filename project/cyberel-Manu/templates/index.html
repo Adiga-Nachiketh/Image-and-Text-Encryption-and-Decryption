@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Encryption Choice</title>
+    <style>
+        body {
+            background-image: url("/static/wp.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #fff;
+            text-shadow: 1px 1px 3px #000;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 40px;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 40px;
+        }
+
+        button {
+            background-color: rgba(255, 255, 255, 0.9);
+            color: #1e3c72;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        button:hover {
+            background-color: #cdeffd;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <h1>Select Encryption Type</h1>
+    <div class="button-container">
+        <form action="/home">
+            <button type="submit">Image Encryption</button>
+        </form>
+        <form action="/text/home">
+            <button type="submit">Text Encryption</button>
+        </form>
+    </div>
+</body>
+</html>
